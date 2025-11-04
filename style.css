@@ -1,73 +1,297 @@
+:root {
+  --primary-color: #3498db; /* A vibrant sky blue */
+  --secondary-color: #2ecc71; /* Green for highlight */
+  --text-color: #2c3e50;
+  --bg-gradient-start: #74ccf4; /* Lighter blue */
+  --bg-gradient-end: #3498db; /* Primary color blue */
+  --card-bg: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  transition: all 0.3s ease; /* Smooth transitions for better UX */
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(to right, skyblue, lightblue);
-  color: black;
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  color: var(--text-color);
   margin: 0;
   padding: 0;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  height: 100vh;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
 }
 
 .container {
-  background: white;
-  border-radius: 10px;
-  padding: 20px;
-  margin-top: 50px;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-  width: 400px;
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 25px var(--shadow-color);
+  width: 90%;
+  max-width: 600px;
   text-align: center;
+  margin-top: 0; /* Align to center vertically */
+}
+
+/* Header and Unit Toggle */
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
 }
 
 h1 {
-  color: skyblue;
+  color: var(--primary-color);
+  font-size: 1.8rem;
+  font-weight: 700;
+  flex-grow: 1;
+  text-align: left;
+  margin-left: 15px;
 }
 
+.logo {
+  width: 40px;
+  height: 40px;
+}
+
+.unit-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#tempUnitDisplay {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+#unitToggleBtn {
+  padding: 5px 10px;
+  background-color: var(--secondary-color);
+  border-radius: 5px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1;
+}
+
+#unitToggleBtn:hover {
+  background-color: #27ae60;
+}
+
+/* Form and Input */
 form {
   display: flex;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
 }
 
 input[type="text"] {
   flex: 1;
-  padding: 10px;
-  border: 2px solid skyblue;
-  border-radius: 5px 0 0 5px;
+  padding: 12px 15px;
+  border: 2px solid var(--primary-color);
+  border-radius: 8px 0 0 8px;
   outline: none;
+  font-size: 1rem;
 }
 
-button {
-  padding: 10px;
-  background-color:skyblue;
+input[type="text"]:focus {
+  border-color: #2980b9;
+}
+
+button[type="submit"] {
+  padding: 12px 20px;
+  background-color: var(--primary-color);
   color: white;
   border: none;
-  border-radius: 0 5px 5px 0;
+  border-radius: 0 8px 8px 0;
   cursor: pointer;
 }
 
-button:hover {
-  background-color: skyblue;
+button[type="submit"]:hover {
+  background-color: #2980b9;
 }
 
+.icon {
+  font-size: 1.2rem;
+}
+
+/* Weather Card */
 .weather-card {
-  background: white;
-  border-radius: 10px;
-  padding: 15px;
+  background: #f4f6f9;
+  border-radius: 12px;
+  padding: 20px;
   margin-top: 20px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 10px var(--shadow-color);
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 10px 20px;
+  text-align: left;
+}
+
+.weather-card h3 {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+  font-size: 1.5rem;
+  color: var(--text-color);
 }
 
 .weather-card img {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
   width: 80px;
-  margin: 10px 0;
+  align-self: center;
+  justify-self: center;
 }
 
-.error {
-  color: red;
+.weather-card p {
+  grid-column: 2 / 3;
+  margin: 3px 0;
+}
+
+.button-group {
+  grid-column: 1 / 3;
   margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.button-group button {
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  border: 1px solid var(--primary-color);
+}
+
+#editBtn {
+  background-color: white;
+  color: var(--primary-color);
+}
+
+#deleteBtn {
+  background-color: #e74c3c;
+  border-color: #e74c3c;
+  color: white;
+}
+
+/* Forecast Section */
+.forecast-section {
+  margin-top: 30px;
+  text-align: left;
+}
+
+.forecast-section h2 {
+  font-size: 1.4rem;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+
+.forecast-cards {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 10px; /* Space for scrollbar */
+}
+
+.forecast-item {
+  flex: 0 0 18%; /* Fixed width for 5 cards on wider screens */
+  min-width: 100px;
+  background: var(--card-bg);
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px var(--shadow-color);
+  text-align: center;
+  border-top: 4px solid var(--secondary-color);
+}
+
+.forecast-item p {
+  font-size: 0.9rem;
+  margin: 3px 0;
+}
+
+.forecast-item .day {
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: var(--primary-color);
+}
+
+.forecast-item img {
+  width: 40px;
+}
+
+/* Error and Loading */
+.error {
+  color: #e74c3c;
+  font-weight: 700;
+  padding: 10px;
+  background: #fbecec;
+  border-radius: 5px;
+}
+
+.loading {
+  color: var(--primary-color);
+  font-weight: 700;
+  padding: 10px;
 }
 
 .hidden {
-  display: none;
+  display: none !important;
+}
+
+@media (max-width: 480px) {
+  .header-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  h1 {
+    text-align: center;
+    margin: 10px 0;
+  }
+  .unit-toggle {
+    margin-bottom: 15px;
+  }
+  form {
+    flex-direction: column;
+  }
+  input[type="text"], button[type="submit"] {
+    border-radius: 8px;
+    width: 100%;
+  }
+  input[type="text"] {
+    margin-bottom: 10px;
+  }
+  .weather-card {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    text-align: center;
+  }
+  .weather-card h3 {
+    grid-column: 1 / 2;
+  }
+  .weather-card img {
+    grid-column: 1 / 2;
+    grid-row: auto;
+  }
+  .weather-card p {
+    grid-column: 1 / 2;
+  }
+  .button-group {
+    justify-content: center;
+  }
+  .forecast-cards {
+    justify-content: flex-start;
+  }
+  .forecast-item {
+    min-width: 120px;
+  }
 }
