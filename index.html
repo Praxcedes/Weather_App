@@ -3,20 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Weather App</title>
+  <title>Global Weather Dashboard</title>
   <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="container">
-  <img src="logo.png" alt="Weather App Logo" class="logo" />
-  <h1>Weather App</h1>
-  <form id="weatherForm">
-    <input type="text" id="cityInput" placeholder="Enter city name..." required />
-    <button type="submit">Get Weather</button>
-  </form>
-  <div id="errorMessage" class="error hidden"></div>
-  <div id="weatherDisplay"></div>
-</div>
+    <div class="header-content">
+      <img src="https://avatars.githubusercontent.com/u/173539960?v=4" alt="Weather App Logo" class="logo" />
+      <h1>Global Weather Dashboard</h1>
+      <div class="unit-toggle">
+        <span id="tempUnitDisplay" data-unit="C">°C</span>
+        <button id="unitToggleBtn" title="Change Temperature Unit">°F</button>
+      </div>
+    </div>
+
+    <form id="weatherForm">
+      <input type="text" id="cityInput" placeholder="Enter city name..." required />
+      <button type="submit" aria-label="Get Weather">
+        <span class="icon">🔍</span>
+      </button>
+    </form>
+    
+    <div id="loadingMessage" class="loading hidden">Fetching weather data...</div>
+    <div id="errorMessage" class="error hidden"></div>
+    
+    <div id="weatherDisplay">
+      </div>
+
+    <div id="forecastDisplay" class="forecast-section hidden">
+      <h2>5-Day Outlook</h2>
+      <div class="forecast-cards">
+        </div>
+    </div>
+
+  </div>
   <script src="style.js"></script>
 </body>
 </html>
